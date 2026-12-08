@@ -77,7 +77,7 @@ After you allow Input Monitoring, click Relaunch in KeySwap. macOS turns the per
 
 ## Install
 
-1. Download `KeySwap.dmg` and drag KeySwap to Applications.
+1. Download the latest KeySwap DMG from [Releases](https://github.com/IlyaPavl/KeySwap/releases/latest) and drag KeySwap to Applications.
 2. Open it and allow the two permissions from the menu bar.
 3. Type something in the wrong layout and press ⌃⌥.
 
