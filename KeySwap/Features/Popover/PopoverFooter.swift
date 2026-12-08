@@ -13,14 +13,14 @@ struct PopoverFooter: View {
     /// Расстояние между кнопками.
     private static let buttonSpacing: CGFloat = 8
 
-    /// Открывает окно настроек.
-    @Environment(\.openSettings) private var openSettings
+    /// Окно настроек.
+    @Environment(SettingsWindowController.self) private var settingsWindow
 
     var body: some View {
         GlassEffectContainer(spacing: Self.buttonSpacing) {
             HStack(spacing: Self.buttonSpacing) {
                 Spacer()
-                Button(.popoverSettings, systemImage: "gearshape", action: showSettingsWindow)
+                Button(.popoverSettings, systemImage: "gearshape", action: settingsWindow.show)
                     .help(Text(.popoverSettings))
                 Button(.popoverQuit, systemImage: "power") {
                     NSApplication.shared.terminate(nil)
@@ -29,11 +29,5 @@ struct PopoverFooter: View {
             }
             .buttonStyle(GlassIconButtonStyle())
         }
-    }
-
-    /// Выводит приложение на передний план и открывает настройки.
-    private func showSettingsWindow() {
-        NSApplication.shared.activate()
-        openSettings()
     }
 }

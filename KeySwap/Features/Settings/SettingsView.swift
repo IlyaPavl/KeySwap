@@ -9,12 +9,15 @@ import SwiftUI
 
 /// Окно настроек.
 struct SettingsView: View {
+    /// Настройки приложения.
+    @Environment(AppSettings.self) private var settings
     /// Сочетание клавиш.
     @Environment(ShortcutController.self) private var shortcutController
     /// Модель автозапуска.
     @Environment(LaunchAtLoginViewModel.self) private var launchAtLogin
 
     var body: some View {
+        @Bindable var settings = settings
         @Bindable var launchAtLogin = launchAtLogin
         Form {
             Section {
@@ -34,13 +37,19 @@ struct SettingsView: View {
             LayoutPairSection()
             ExcludedAppsSection()
 
-            Section(.settingsGeneral) {
+            Section {
+                Toggle(.settingsShowInMenuBar, isOn: $settings.isMenuBarIconVisible)
                 Toggle(.settingsLaunchAtLogin, isOn: $launchAtLogin.isToggleOn)
                 if let errorMessage = launchAtLogin.errorMessage {
                     Text(errorMessage)
                         .font(.caption)
                         .foregroundStyle(.red)
                 }
+            } header: {
+                Text(.settingsGeneral)
+            } footer: {
+                Text(.settingsShowInMenuBarFooter)
+                    .foregroundStyle(.secondary)
             }
         }
         .formStyle(.grouped)

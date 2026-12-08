@@ -6,6 +6,7 @@
 //
 
 import AppKit
+import SwiftUI
 
 /// Корень композиции: создаёт и связывает все зависимости приложения.
 final class AppContainer {
@@ -23,6 +24,8 @@ final class AppContainer {
     let excludedApps: ExcludedAppsViewModel
     /// Автозапуск.
     let launchAtLogin: LaunchAtLoginViewModel
+    /// Окно настроек.
+    let settingsWindow: SettingsWindowController
 
     /// Связка перехвата, сочетания и исправления.
     private let keySwapController: KeySwapController
@@ -71,6 +74,15 @@ final class AppContainer {
         layoutPair = LayoutPairViewModel(catalog: layoutService, resolver: resolver, settings: settings)
         excludedApps = ExcludedAppsViewModel(settings: settings, workspace: workspace)
         launchAtLogin = LaunchAtLoginViewModel(service: MainAppLaunchAtLoginService())
+        settingsWindow = SettingsWindowController(
+            title: .settingsWindowTitle,
+            content: SettingsView()
+                .environment(settings)
+                .environment(shortcutController)
+                .environment(layoutPair)
+                .environment(excludedApps)
+                .environment(launchAtLogin)
+        )
     }
 
     /// Запускает перехват и сочетание клавиш.

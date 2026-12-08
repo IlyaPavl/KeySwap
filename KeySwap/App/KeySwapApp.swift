@@ -7,27 +7,24 @@
 
 import SwiftUI
 
-/// Точка входа: значок в меню-баре и окно настроек.
+/// Точка входа: значок в меню-баре.
 @main
 struct KeySwapApp: App {
-    /// Зависимости приложения.
-    @State private var container: AppContainer
-
-    /// Собирает зависимости и запускает KeySwap.
-    init() {
-        let container = AppContainer(defaults: .standard, workspace: .shared)
-        container.start()
-        _container = State(initialValue: container)
-    }
+    /// Владелец зависимостей и обработчик событий приложения.
+    @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
 
     var body: some Scene {
-        MenuBarExtra {
+        let container = appDelegate.container
+        @Bindable var settings = container.settings
+
+        MenuBarExtra(isInserted: $settings.isMenuBarIconVisible) {
             PopoverView()
                 .environment(container.settings)
                 .environment(container.pauseController)
                 .environment(container.shortcutController)
                 .environment(container.permissions)
                 .environment(container.layoutPair)
+                .environment(container.settingsWindow)
         } label: {
             MenuBarLabel(
                 settings: container.settings,
@@ -36,13 +33,5 @@ struct KeySwapApp: App {
             )
         }
         .menuBarExtraStyle(.window)
-
-        Settings {
-            SettingsView()
-                .environment(container.shortcutController)
-                .environment(container.layoutPair)
-                .environment(container.excludedApps)
-                .environment(container.launchAtLogin)
-        }
     }
 }

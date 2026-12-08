@@ -18,6 +18,7 @@ final class AppSettings {
         static let primaryLayoutID = "primaryLayoutID"
         static let secondaryLayoutID = "secondaryLayoutID"
         static let excludedBundleIDs = "excludedBundleIDs"
+        static let isMenuBarIconVisible = "isMenuBarIconVisible"
     }
 
     /// Приложения, исключённые по умолчанию: менеджеры паролей.
@@ -52,6 +53,11 @@ final class AppSettings {
         didSet { defaults.set(excludedBundleIDs, forKey: Key.excludedBundleIDs) }
     }
 
+    /// Показывать ли значок в меню-баре.
+    var isMenuBarIconVisible: Bool {
+        didSet { defaults.set(isMenuBarIconVisible, forKey: Key.isMenuBarIconVisible) }
+    }
+
     /// Хранилище.
     @ObservationIgnored private let defaults: UserDefaults
 
@@ -65,5 +71,6 @@ final class AppSettings {
         primaryLayoutID = defaults.string(forKey: Key.primaryLayoutID)
         secondaryLayoutID = defaults.string(forKey: Key.secondaryLayoutID)
         excludedBundleIDs = defaults.stringArray(forKey: Key.excludedBundleIDs) ?? Self.defaultExcludedBundleIDs
+        isMenuBarIconVisible = defaults.object(forKey: Key.isMenuBarIconVisible) as? Bool ?? true
     }
 }
