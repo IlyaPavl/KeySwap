@@ -9,6 +9,4 @@
 protocol TextSelectionAccess {
     /// Выделенный текст; `nil`, если выделения нет или приложение его не отдаёт.
     func selectedText() -> String?
-    /// Заменяет выделение. `false`, если приложение отказалось.
-    func replaceSelectedText(with text: String) -> Bool
 }

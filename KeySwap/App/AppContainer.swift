@@ -46,7 +46,7 @@ final class AppContainer {
         let swapper = TextSwapper(
             conversionService: conversionService,
             textOutput: SyntheticKeyboard(marker: marker),
-            selectionAccess: AccessibilityTextSelection(),
+            selectionAccess: AccessibilityTextSelection(workspace: workspace),
             inputSourceSelector: layoutService,
             classifier: KeyPressClassifier()
         )

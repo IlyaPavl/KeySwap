@@ -83,13 +83,12 @@ struct TextSwapperTests {
         #expect(inputSource.currentID == LayoutFixtures.russian.id)
     }
 
-    @Test("Выделение исправляется через Accessibility")
+    @Test("Выделение заменяется переведённым текстом")
     func convertsSelection() async {
-        output.userTyped("ghbdtn")
         selection.selection = "ghbdtn"
         await swapper.swap()
 
-        #expect(selection.replacement == "привет")
-        #expect(output.fieldText == "ghbdtn")
+        #expect(output.fieldText == "привет")
+        #expect(inputSource.currentID == LayoutFixtures.russian.id)
     }
 }

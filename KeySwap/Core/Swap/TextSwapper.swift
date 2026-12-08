@@ -107,14 +107,13 @@ final class TextSwapper {
         lastSwap = nil
     }
 
-    /// Переводит выделенный текст.
+    /// Переводит выделенный текст: печать заменяет выделение в любом приложении
+    /// и попадает в его историю отмены.
     private func convertSelection(_ selectedText: String) async {
         guard let conversion = conversionService.convert(selectedText) else {
             return
         }
-        if !selectionAccess.replaceSelectedText(with: conversion.text) {
-            await textOutput.type(conversion.text)
-        }
+        await textOutput.type(conversion.text)
         inputSourceSelector.selectLayout(withID: conversion.targetLayout.id)
         buffer.reset()
         lastSwap = nil

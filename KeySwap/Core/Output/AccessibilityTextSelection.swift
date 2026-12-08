@@ -5,40 +5,76 @@
 //  Created by Ilya Pavlov on 08.12.2026.
 //
 
+import AppKit
 import ApplicationServices
 
 /// Выделенный текст через Accessibility. Буфер обмена не используется.
 ///
-/// Нативные поля (TextEdit, Notes, Safari) отдают выделение, многие Electron-приложения — нет.
+/// Поле с фокусом ищется в активном приложении: системный элемент
+/// отдаёт его не всем приложениям. Electron-приложения строят дерево
+/// Accessibility только по запросу `AXManualAccessibility`.
 struct AccessibilityTextSelection: TextSelectionAccess {
+    /// Атрибут Electron, включающий дерево Accessibility.
+    private static let manualAccessibilityAttribute = "AXManualAccessibility" as CFString
+
+    /// Активное приложение.
+    let workspace: NSWorkspace
+
     func selectedText() -> String? {
         guard let element = focusedElement() else {
             return nil
         }
-        var value: CFTypeRef?
-        let status = AXUIElementCopyAttributeValue(element, kAXSelectedTextAttribute as CFString, &value)
-        guard status == .success, let text = value as? String, !text.isEmpty else {
+        let text = selectedTextAttribute(of: element) ?? textInSelectedRange(of: element)
+        guard let text, !text.isEmpty else {
             return nil
         }
         return text
     }
 
-    func replaceSelectedText(with text: String) -> Bool {
-        guard let element = focusedElement() else {
-            return false
-        }
-        let status = AXUIElementSetAttributeValue(element, kAXSelectedTextAttribute as CFString, text as CFString)
-        return status == .success
+    /// Выделение из атрибута `AXSelectedText`.
+    private func selectedTextAttribute(of element: AXUIElement) -> String? {
+        attribute(kAXSelectedTextAttribute, of: element) as? String
     }
 
-    /// Элемент интерфейса с фокусом ввода.
-    private func focusedElement() -> AXUIElement? {
-        let systemWide = AXUIElementCreateSystemWide()
+    /// Выделение по диапазону: для полей, которые не отдают `AXSelectedText`.
+    private func textInSelectedRange(of element: AXUIElement) -> String? {
+        guard let range = attribute(kAXSelectedTextRangeAttribute, of: element) else {
+            return nil
+        }
         var value: CFTypeRef?
-        let status = AXUIElementCopyAttributeValue(systemWide, kAXFocusedUIElementAttribute as CFString, &value)
-        guard status == .success, let value, CFGetTypeID(value) == AXUIElementGetTypeID() else {
+        let status = AXUIElementCopyParameterizedAttributeValue(
+            element,
+            kAXStringForRangeParameterizedAttribute as CFString,
+            range,
+            &value
+        )
+        guard status == .success else {
+            return nil
+        }
+        return value as? String
+    }
+
+    /// Элемент интерфейса с фокусом ввода в активном приложении.
+    private func focusedElement() -> AXUIElement? {
+        guard let application = workspace.frontmostApplication else {
+            return nil
+        }
+        let applicationElement = AXUIElementCreateApplication(application.processIdentifier)
+        AXUIElementSetAttributeValue(applicationElement, Self.manualAccessibilityAttribute, kCFBooleanTrue)
+        guard let value = attribute(kAXFocusedUIElementAttribute, of: applicationElement),
+              CFGetTypeID(value) == AXUIElementGetTypeID() else {
             return nil
         }
         return unsafeDowncast(value, to: AXUIElement.self)
+    }
+
+    /// Значение атрибута; `nil`, если элемент его не отдаёт.
+    private func attribute(_ name: String, of element: AXUIElement) -> CFTypeRef? {
+        var value: CFTypeRef?
+        let status = AXUIElementCopyAttributeValue(element, name as CFString, &value)
+        guard status == .success else {
+            return nil
+        }
+        return value
     }
 }

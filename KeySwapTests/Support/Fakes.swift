@@ -54,15 +54,9 @@ final class RecordingTextOutput: TextOutput {
 /// Выделение, которое задаёт тест.
 final class StubTextSelection: TextSelectionAccess {
     var selection: String?
-    private(set) var replacement: String?
 
     func selectedText() -> String? {
         selection
-    }
-
-    func replaceSelectedText(with text: String) -> Bool {
-        replacement = text
-        return true
     }
 }
 
