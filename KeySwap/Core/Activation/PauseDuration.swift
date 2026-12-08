@@ -31,11 +31,11 @@ enum PauseDuration: CaseIterable, Identifiable, Sendable {
     var title: LocalizedStringResource {
         switch self {
         case .fifteenMinutes:
-            "15 minutes"
+            .pauseFifteenMinutes
         case .oneHour:
-            "1 hour"
+            .pauseOneHour
         case .untilRelaunch:
-            "Until relaunch"
+            .pauseUntilRelaunch
         }
     }
 }

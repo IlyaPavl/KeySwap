@@ -23,7 +23,7 @@ struct PopoverHeader: View {
                 .padding(.horizontal, 10)
                 .padding(.vertical, 4)
                 .glassEffect(.regular, in: .capsule)
-                .help(Text("Shortcut"))
+                .help(Text(.shortcutTitle))
         }
         .padding(.horizontal, 4)
     }

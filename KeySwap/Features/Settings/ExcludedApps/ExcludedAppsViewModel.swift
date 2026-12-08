@@ -30,7 +30,7 @@ final class ExcludedAppsViewModel {
     /// Добавляет приложение, выбранное в Finder.
     func addApplication(at url: URL) {
         guard let bundleID = Bundle(url: url)?.bundleIdentifier else {
-            errorMessage = "This file is not an app."
+            errorMessage = .excludedAppsErrorNotApp
             return
         }
         errorMessage = nil

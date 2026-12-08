@@ -30,11 +30,11 @@ struct PermissionRow: View {
                 Text(permission.title)
                 Spacer(minLength: 12)
                 if permissions.isAwaitingRelaunch(permission) {
-                    Button("Relaunch", action: permissions.relaunch)
+                    Button(.permissionsRelaunch, action: permissions.relaunch)
                         .controlSize(.small)
-                        .help(Text("macOS applies this permission after KeySwap restarts."))
+                        .help(Text(.permissionsRelaunchHelp))
                 } else {
-                    Button("Grant") {
+                    Button(.permissionsGrant) {
                         permissions.grant(permission)
                     }
                     .controlSize(.small)

@@ -14,14 +14,14 @@ struct StatusSection: View {
 
     var body: some View {
         @Bindable var settings = settings
-        PanelSection(title: "Status") {
-            PanelRow(title: "Enabled", symbol: "power", tint: settings.isEnabled ? .green : .secondary, showsDivider: false) {
-                Toggle("Enabled", isOn: $settings.isEnabled)
+        PanelSection(title: .statusTitle) {
+            PanelRow(title: .statusEnabled, symbol: "power", tint: settings.isEnabled ? .green : .secondary, showsDivider: false) {
+                Toggle(.statusEnabled, isOn: $settings.isEnabled)
                     .toggleStyle(.switch)
                     .controlSize(.small)
                     .labelsHidden()
             }
-            PanelRow(title: "Layouts", symbol: "globe") {
+            PanelRow(title: .layoutsTitle, symbol: "globe") {
                 LayoutPairLabel()
             }
             PauseRow()

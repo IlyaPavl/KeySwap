@@ -14,14 +14,14 @@ struct PauseRow: View {
 
     var body: some View {
         let state = pauseController.state
-        PanelRow(title: "Pause", symbol: "pause.circle", tint: state.isPaused ? .orange : .secondary) {
+        PanelRow(title: .pauseTitle, symbol: "pause.circle", tint: state.isPaused ? .orange : .secondary) {
             switch state {
             case .running:
                 PauseMenu()
             case .paused(let date):
-                PauseResumeControl(label: Text("Until \(date, style: .time)"))
+                PauseResumeControl(label: Text(.pauseUntil(date.formatted(date: .omitted, time: .shortened))))
             case .pausedUntilRelaunch:
-                PauseResumeControl(label: Text("Until relaunch"))
+                PauseResumeControl(label: Text(.pauseUntilRelaunch))
             }
         }
     }

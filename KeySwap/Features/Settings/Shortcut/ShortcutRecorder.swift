@@ -16,10 +16,10 @@ struct ShortcutRecorder: View {
 
     var body: some View {
         let isRecording = session?.isRecording == true
-        LabeledContent("Shortcut") {
+        LabeledContent(.shortcutTitle) {
             HStack(spacing: 8) {
                 if !shortcutController.isStandard, !isRecording {
-                    Button("Reset", action: shortcutController.resetToStandard)
+                    Button(.shortcutReset, action: shortcutController.resetToStandard)
                         .buttonStyle(.link)
                 }
                 Button(action: toggleRecording) {
@@ -29,7 +29,7 @@ struct ShortcutRecorder: View {
                 }
                 .buttonStyle(.bordered)
                 .tint(isRecording ? .accentColor : nil)
-                .help(isRecording ? Text("Press a shortcut, or Esc to cancel") : Text("Click to record a new shortcut"))
+                .help(isRecording ? Text(.shortcutRecordingHelp) : Text(.shortcutRecordHelp))
             }
         }
         .onDisappear {
@@ -45,7 +45,7 @@ struct ShortcutRecorder: View {
         if let hint = session?.hint {
             return Text(hint)
         }
-        return Text("Type shortcut…")
+        return Text(.shortcutPlaceholder)
     }
 
     /// Начинает или отменяет запись.

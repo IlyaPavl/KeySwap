@@ -16,24 +16,24 @@ struct LayoutPairSection: View {
         @Bindable var layoutPair = layoutPair
         Section {
             if layoutPair.layouts.count < 2 {
-                Text("Add a second keyboard layout in System Settings › Keyboard › Input Sources.")
+                Text(.layoutsMissingSecondHint)
                     .foregroundStyle(.secondary)
             } else {
-                Picker("First layout", selection: $layoutPair.primaryLayoutID) {
+                Picker(.layoutsFirst, selection: $layoutPair.primaryLayoutID) {
                     ForEach(layoutPair.layouts) { layout in
                         Text(verbatim: layout.name).tag(Optional(layout.id))
                     }
                 }
-                Picker("Second layout", selection: $layoutPair.secondaryLayoutID) {
+                Picker(.layoutsSecond, selection: $layoutPair.secondaryLayoutID) {
                     ForEach(layoutPair.secondaryCandidates) { layout in
                         Text(verbatim: layout.name).tag(Optional(layout.id))
                     }
                 }
             }
         } header: {
-            Text("Layouts")
+            Text(.layoutsTitle)
         } footer: {
-            Text("Text typed in one layout is retyped in the other.")
+            Text(.layoutsFooter)
                 .foregroundStyle(.secondary)
         }
         .onAppear(perform: layoutPair.reload)

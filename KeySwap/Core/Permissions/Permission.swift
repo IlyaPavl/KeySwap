@@ -20,9 +20,9 @@ enum Permission: CaseIterable, Identifiable, Sendable {
     var title: LocalizedStringResource {
         switch self {
         case .inputMonitoring:
-            "Input Monitoring"
+            .permissionsInputMonitoringTitle
         case .accessibility:
-            "Accessibility"
+            .permissionsAccessibilityTitle
         }
     }
 
@@ -30,9 +30,9 @@ enum Permission: CaseIterable, Identifiable, Sendable {
     var purpose: LocalizedStringResource {
         switch self {
         case .inputMonitoring:
-            "Reads keystrokes to know what you typed. Nothing leaves memory."
+            .permissionsInputMonitoringPurpose
         case .accessibility:
-            "Retypes the text and reads the selection."
+            .permissionsAccessibilityPurpose
         }
     }
 

@@ -10,7 +10,7 @@ import SwiftUI
 /// Строка карточки: значок, название и значение справа.
 struct PanelRow<Value: View>: View {
     /// Название строки.
-    let title: LocalizedStringKey
+    let title: LocalizedStringResource
     /// SF Symbol слева.
     let symbol: String
     /// Цвет значка.

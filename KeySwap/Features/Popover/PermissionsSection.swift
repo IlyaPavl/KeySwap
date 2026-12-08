@@ -14,7 +14,7 @@ struct PermissionsSection: View {
 
     var body: some View {
         let missingPermissions = permissions.missingPermissions
-        PanelSection(title: "Permissions") {
+        PanelSection(title: .permissionsTitle) {
             ForEach(missingPermissions) { permission in
                 PermissionRow(permission: permission, showsDivider: permission != missingPermissions.first)
             }

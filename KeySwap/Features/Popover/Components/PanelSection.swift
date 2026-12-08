@@ -10,7 +10,7 @@ import SwiftUI
 /// Стеклянная карточка с заголовком.
 struct PanelSection<Content: View>: View {
     /// Заголовок над карточкой.
-    let title: LocalizedStringKey
+    let title: LocalizedStringResource
     /// Строки карточки.
     @ViewBuilder let content: Content
 

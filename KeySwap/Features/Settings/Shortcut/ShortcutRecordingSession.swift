@@ -91,7 +91,7 @@ final class ShortcutRecordingSession {
         let hasRequiredModifier = !modifiers.intersection([.command, .option, .control]).isEmpty
         guard hasRequiredModifier,
               let keyName = KeyNameFormatter.name(keyCode: event.keyCode, characters: event.charactersIgnoringModifiers) else {
-            hint = "Add ⌘, ⌥ or ⌃"
+            hint = .shortcutHintAddModifier
             return
         }
         let combination = KeyCombination(keyCode: event.keyCode, modifiers: modifiers, keyName: keyName)
@@ -108,7 +108,7 @@ final class ShortcutRecordingSession {
         peakModifiers = []
         guard recorded.count >= Self.minimumModifierCount else {
             if !recorded.isEmpty {
-                hint = "Hold two modifiers or add a key"
+                hint = .shortcutHintTwoModifiers
             }
             return
         }

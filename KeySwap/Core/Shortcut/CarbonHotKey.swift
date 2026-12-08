@@ -19,7 +19,7 @@ final class CarbonHotKey {
         case unavailable
 
         var errorDescription: String? {
-            String(localized: "This shortcut is already used by macOS or another app.")
+            String(localized: .shortcutErrorUnavailable)
         }
     }
 

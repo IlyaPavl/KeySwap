@@ -13,7 +13,7 @@ struct PauseMenu: View {
     @Environment(PauseController.self) private var pauseController
 
     var body: some View {
-        Menu("Pause for…") {
+        Menu(.pauseMenu) {
             ForEach(PauseDuration.allCases) { duration in
                 Button {
                     pauseController.pause(for: duration)

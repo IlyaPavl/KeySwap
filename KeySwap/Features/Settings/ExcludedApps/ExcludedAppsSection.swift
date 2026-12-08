@@ -20,7 +20,7 @@ struct ExcludedAppsSection: View {
             ForEach(viewModel.applications) { application in
                 ExcludedAppRow(application: application)
             }
-            Button("Add App…", systemImage: "plus") {
+            Button(.excludedAppsAdd, systemImage: "plus") {
                 isImporterPresented = true
             }
             if let errorMessage = viewModel.errorMessage {
@@ -29,9 +29,9 @@ struct ExcludedAppsSection: View {
                     .foregroundStyle(.red)
             }
         } header: {
-            Text("Excluded apps")
+            Text(.excludedAppsTitle)
         } footer: {
-            Text("KeySwap ignores all typing in these apps.")
+            Text(.excludedAppsFooter)
                 .foregroundStyle(.secondary)
         }
         .fileImporter(isPresented: $isImporterPresented, allowedContentTypes: [.application]) { result in

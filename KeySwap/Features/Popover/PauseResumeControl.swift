@@ -20,7 +20,7 @@ struct PauseResumeControl: View {
             label
                 .foregroundStyle(.secondary)
                 .monospacedDigit()
-            Button("Resume", action: pauseController.resume)
+            Button(.pauseResume, action: pauseController.resume)
                 .controlSize(.small)
         }
     }

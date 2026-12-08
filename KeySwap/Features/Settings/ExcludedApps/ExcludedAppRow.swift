@@ -31,12 +31,12 @@ struct ExcludedAppRow: View {
             }
             Text(verbatim: application.name)
             Spacer()
-            Button("Remove", systemImage: "minus.circle") {
+            Button(.excludedAppsRemove, systemImage: "minus.circle") {
                 viewModel.removeApplication(withID: application.id)
             }
             .labelStyle(.iconOnly)
             .buttonStyle(.borderless)
-            .help(Text("Remove"))
+            .help(Text(.excludedAppsRemove))
         }
     }
 }

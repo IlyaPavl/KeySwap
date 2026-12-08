@@ -25,17 +25,17 @@ struct SettingsView: View {
                         .foregroundStyle(.red)
                 }
             } header: {
-                Text("Shortcut")
+                Text(.shortcutTitle)
             } footer: {
-                Text("Press after typing to fix the layout. Press again to undo. Select text to fix only the selection.")
+                Text(.shortcutFooter)
                     .foregroundStyle(.secondary)
             }
 
             LayoutPairSection()
             ExcludedAppsSection()
 
-            Section("General") {
-                Toggle("Launch at login", isOn: $launchAtLogin.isToggleOn)
+            Section(.settingsGeneral) {
+                Toggle(.settingsLaunchAtLogin, isOn: $launchAtLogin.isToggleOn)
                 if let errorMessage = launchAtLogin.errorMessage {
                     Text(errorMessage)
                         .font(.caption)

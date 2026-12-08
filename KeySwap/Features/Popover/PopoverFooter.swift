@@ -20,12 +20,12 @@ struct PopoverFooter: View {
         GlassEffectContainer(spacing: Self.buttonSpacing) {
             HStack(spacing: Self.buttonSpacing) {
                 Spacer()
-                Button("Settings…", systemImage: "gearshape", action: showSettingsWindow)
-                    .help(Text("Settings…"))
-                Button("Quit KeySwap", systemImage: "power") {
+                Button(.popoverSettings, systemImage: "gearshape", action: showSettingsWindow)
+                    .help(Text(.popoverSettings))
+                Button(.popoverQuit, systemImage: "power") {
                     NSApplication.shared.terminate(nil)
                 }
-                .help(Text("Quit KeySwap"))
+                .help(Text(.popoverQuit))
             }
             .buttonStyle(GlassIconButtonStyle())
         }

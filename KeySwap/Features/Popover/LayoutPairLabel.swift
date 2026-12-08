@@ -17,7 +17,7 @@ struct LayoutPairLabel: View {
             Text(verbatim: "\(pair.primary.name) ⇄ \(pair.secondary.name)")
                 .truncationMode(.middle)
         } else {
-            Text("Add a second layout")
+            Text(.layoutsMissingSecond)
                 .foregroundStyle(.orange)
         }
     }
