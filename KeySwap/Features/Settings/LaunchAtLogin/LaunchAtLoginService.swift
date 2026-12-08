@@ -1,0 +1,14 @@
+//
+//  LaunchAtLoginService.swift
+//  KeySwap
+//
+//  Created by Ilya Pavlov on 08.12.2026.
+//
+
+/// Управление автозапуском при входе в систему.
+protocol LaunchAtLoginService {
+    /// Включён ли автозапуск.
+    var isEnabled: Bool { get }
+    /// Включает или выключает автозапуск.
+    func setEnabled(_ enabled: Bool) throws
+}
